@@ -1,22 +1,226 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>قصي الريتاي — بورتفوليو</title>
-    <meta name="description" content="بورتفوليو قصي الريتاي — طالب تكنولوجيا المعلومات ومطور مواقع وتطبيقات" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:title" content="قصي الريتاي — بورتفوليو" />
-    <meta property="og:description" content="بورتفوليو قصي الريتاي — طالب تكنولوجيا المعلومات ومطور مواقع وتطبيقات" />
-    <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/assets/index-BR_eJSNR.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-D2rKPKnJ.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>السيرة الذاتية - {اسمك}</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="موقع سيرة ذاتية فخم وملوكي - كبسة الغنية + شهادات + علامات + مواقعي" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <a class="skip" href="#main">تخطي إلى المحتوى</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">CV</div>
+      <div>
+        <div class="brand-title">{اسمك}</div>
+        <div class="brand-sub">طالب تكنولوجيا المعلومات • UI/UX • Web Dev</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#about">نبذة</a>
+      <a href="#testimonials">الشهادات</a>
+      <a href="#grades">علاماتي</a>
+      <a href="#sites">مواقعي</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="profile">
+          <img class="profile-img" src="assets/profile.jpg" alt="صورة السيرة الذاتية" />
+        </div>
+
+        <div class="hero-text">
+          <h1 class="hero-title">{اسمك}</h1>
+          <p class="hero-lead">
+            أشتغل على تطوير مواقع ويب بتصميم فاخر وملوكي وتجربة مستخدم سلسة.
+            مهتم بتكنولوجيا المعلومات: شبكات، خوادم، أمن معلومات، وواجهات.
+          </p>
+
+          <div class="hero-actions">
+            <button id="musicBtn" class="btn gold" type="button" aria-pressed="false">
+              <span class="btn-icon">🎵</span>
+              <span class="btn-label">كبسة الغنية</span>
+              <span id="musicState" class="btn-state">تشغيل</span>
+            </button>
+
+            <div class="music-note">
+              (اضغط الزر للتشغيل/الإيقاف) • يلزم تفاعل المستخدم.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-decoration" aria-hidden="true"></div>
+
+      <!-- YouTube player (hidden). We'll control play/pause via iframe API -->
+      <div class="player-wrap" aria-hidden="true">
+        <div id="ytPlayer"></div>
+      </div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="section-head">
+        <h2>الشهادات</h2>
+        <p>صور شهاداتي • مختارة لتظهر مستواي وتطوري.</p>
+      </div>
+
+      <div class="grid">
+        <figure class="card-img">
+          <img src="assets/cert1.jpg" alt="شهادة 1" />
+          <figcaption>شهادة 1</figcaption>
+        </figure>
+        <figure class="card-img">
+          <img src="assets/cert2.jpg" alt="شهادة 2" />
+          <figcaption>شهادة 2</figcaption>
+        </figure>
+        <figure class="card-img">
+          <img src="assets/cert3.jpg" alt="شهادة 3" />
+          <figcaption>شهادة 3</figcaption>
+        </figure>
+        <figure class="card-img">
+          <img src="assets/cert4.jpg" alt="شهادة 4" />
+          <figcaption>شهادة 4</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="grades" class="section">
+      <div class="section-head">
+        <h2>علاماتي الدراسية</h2>
+        <p>كل علامات دورتي هي D (تنسّق فاخر للعرض).</p>
+      </div>
+
+      <div class="grades">
+        <div class="grade-row">
+          <div class="grade-name">BETC</div>
+          <div class="grade-badges" id="gradeBadges"></div>
+        </div>
+        <div class="grade-help">ملاحظة: بعد تجهيز الأرقام/الكمية الفعلية أقدر أضبطها بسهولة.</div>
+      </div>
+    </section>
+
+    <section id="sites" class="section">
+      <div class="section-head">
+        <h2>مواقعي</h2>
+        <p>مواقع أنجزتها • روابط مباشرة + شرح تحت كل موقع.</p>
+      </div>
+
+      <div class="site-grid">
+        <article class="site-card">
+          <h3>موقع الألعاب</h3>
+          <p class="site-desc">
+            موقع ألعاب تم تصميم واجهته بشكل عملي وسريع: صفحة مشاهدة، تنقّل واضح، وأسلوب عرض ممتع.
+            التركيز كان على تجربة المستخدم وسهولة الاستخدام.
+          </p>
+          <a class="btn" href="https://qusay2009.github.io/portfolio2009/" target="_blank" rel="noopener">زر الموقع</a>
+        </article>
+
+        <article class="site-card">
+          <h3>موقع الفندق (كلاب)</h3>
+          <p class="site-desc">
+            موقع فندق كلاب (Loving Homes) يقدّم عرض خدمات بشكل مرتب وجذاب.
+            الهدف إبراز التفاصيل بشكل واضح، مع تصميم مريح للزائر.
+          </p>
+          <a class="btn" href="https://qusayalrytai-art.github.io/Loving-Homes.github.io/" target="_blank" rel="noopener">زر الموقع</a>
+        </article>
+      </div>
+
+      <div class="site-footer-note">
+        إذا تحب أضيف لك المزيد من المشاريع بنفس الستايل، أضيفها بقسم جديد.
+      </div>
+    </section>
+
+    <section id="about" class="section about">
+      <div class="section-head">
+        <h2>نبذة عني</h2>
+        <p>المعلومات الأساسية عن دراستي واهتماماتي.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>نبذة</h3>
+          <p>
+            طالب مهتم بمجال تكنولوجيا المعلومات، وأسعى إلى تطوير مهاراتي العملية في تصميم وتطوير مواقع الويب،
+            وتطوير تطبيقات الهواتف، والبنية التحتية للشبكات، وإدارة الأنظمة.
+            أحرص على تنفيذ المشاريع بجودة عالية، وأهتم بالتفاصيل وتحسين تجربة المستخدم.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3>المجال الدراسي</h3>
+          <ul class="list">
+            <li>تصميم وتطوير مواقع الويب.</li>
+            <li>تطوير تطبيقات الهواتف.</li>
+            <li>البنية التحتية للشبكات (Network Infrastructure).</li>
+            <li>الخوادم (Servers).</li>
+            <li>أنظمة ERP.</li>
+            <li>أمن المعلومات الأساسي.</li>
+            <li>تحليل متطلبات الأعمال.</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>الاهتمامات</h3>
+          <ul class="list">
+            <li>تصميم واجهات المواقع والتطبيقات (UI Design).</li>
+            <li>تطوير مواقع الويب (Web Development).</li>
+            <li>تطوير تطبيقات الهواتف (Mobile App Development).</li>
+            <li>تعلم التقنيات الحديثة في تكنولوجيا المعلومات.</li>
+            <li>الشبكات وإدارة الأنظمة.</li>
+            <li>تحسين تجربة المستخدم (UX).</li>
+            <li>الذكاء الاصطناعي واستخدامه في المشاريع.</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>المهارات</h3>
+          <ul class="list">
+            <li>تصميم وتطوير مواقع ويب حديثة.</li>
+            <li>تطوير تطبيقات الهواتف.</li>
+            <li>استخدام الذكاء الاصطناعي للمساعدة في تطوير المشاريع.</li>
+            <li>حل المشكلات التقنية.</li>
+            <li>الاهتمام بالتفاصيل والدقة في التنفيذ.</li>
+            <li>التعلم السريع واكتساب مهارات جديدة.</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>الصفات الشخصية</h3>
+          <ul class="list">
+            <li>سريع التعلم.</li>
+            <li>منظم في العمل.</li>
+            <li>أستطيع العمل بشكل فردي أو ضمن فريق.</li>
+            <li>أتحمل المسؤولية.</li>
+            <li>أسعى لتطوير نفسي باستمرار.</li>
+            <li>أهتم بإخراج العمل بأفضل صورة ممكنة.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-left">© {السنة} • {اسمك}</div>
+        <div class="footer-right">Designed with luxury UI • RTL</div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- YouTube IFrame API -->
+  <script>
+    // YouTube iframe API will call this global function
+    // (defined inside script.js)
+  </script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="script.js"></script>
+</body>
 </html>
+
